@@ -2,9 +2,8 @@
  * Alcohol Detector (Fallback) — Parallel 16-pin 16x2 LCD (NO I2C backpack)
  * ------------------------------------------------------------------------
  * Use this sketch if your 16x2 LCD has 16 bare header pins instead of a
- * 4-pin I2C backpack (VCC, GND, SDA, SCL). Uses `hd44780_pinIO` (same
- * `hd44780` library as the I2C sketch, faster & avoids OneDrive issues
- * with the separate LiquidCrystal library).
+ * 4-pin I2C backpack (VCC, GND, SDA, SCL). Uses `hd44780_pinIO` from the
+ * `hd44780` library (same library used by the I2C sketch).
  *
  * SAFETY NOTICE:
  *   Educational / hobby prototype ONLY. NOT for legal, driving, or medical use.

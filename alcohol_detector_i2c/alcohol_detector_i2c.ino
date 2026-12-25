@@ -24,7 +24,7 @@
  *   humidity, and age and react to other vapors (sanitizer, perfume, smoke).
  *   DO NOT use for legal, driving, or medical BAC decisions.
  *
- * Hardware Connections (Arduino Nano ATmega328P — New Bootloader on COM11):
+ * Hardware Connections (Arduino Nano ATmega328P):
  *   MQ-3 VCC   -> 5V  (heater draws ~150-170 mA; add 100uF cap if LCD flickers)
  *   MQ-3 GND   -> GND
  *   MQ-3 AO    -> A0

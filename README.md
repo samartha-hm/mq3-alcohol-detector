@@ -16,16 +16,12 @@ Complete, ready-to-build DIY alcohol detector kit with researched hardware notes
 | [RESEARCH_NOTES.md](RESEARCH_NOTES.md) | Verified technical specs, datasheet curve math (`Rs/R0`, power-law constants, ratiometric cancellation of `RL` and USB diode drop), cross-sensitivities, legal context, and known uncertainties/gaps. |
 | [PARTS_CHECKLIST.md](PARTS_CHECKLIST.md) | Inventory checklist comparing what you already have against small supporting parts worth keeping handy. |
 
-## Required Arduino Libraries (Already Installed Here)
+## Required Arduino Libraries
 
-Verified on this machine via `arduino-cli`:
-- Core: `arduino:avr` (`1.8.8`)
-- `hd44780` (`1.3.2`) — used by both `alcohol_detector_i2c.ino` (auto-detects I2C address & PCF8574 pinout!) and `alcohol_detector_parallel.ino` (`hd44780_pinIO`)
-- `Wire` (built-in)
-
-> Note: On this PC, `OneDrive\Documents\Arduino\libraries\LiquidCrystal` was found to be a OneDrive cloud-only placeholder, so using `hd44780_pinIO` avoids build failures while staying faster and API-compatible.
-
-> If compiling on another computer, install **`hd44780`** by Bill Perry from Arduino IDE → Library Manager.
+Install via Arduino IDE → **Library Manager**:
+- Core: **`arduino:avr`** (tested with `1.8.8`)
+- **`hd44780`** by Bill Perry (tested with `1.3.2`) — used by both `alcohol_detector_i2c.ino` (auto-detects I2C address & PCF8574 pinout) and `alcohol_detector_parallel.ino` (`hd44780_pinIO`)
+- **`Wire`** (built-in)
 
 ## Quick-Start Build Order
 
@@ -39,15 +35,15 @@ Verified on this machine via `arduino-cli`:
 5. **Tune threshold floors (optional)** in `alcohol_detector_i2c.ino`:
    - `WARN_MIN_DELTA_ADC` ≈ 25–35% of your measured peak delta (auto-scales higher if room noise is high).
    - `ALERT_MIN_DELTA_ADC` ≈ 55–65% of your measured peak delta.
-   - Confirmed for your build: `BUZZER_IS_PASSIVE = 0` and `BUZZER_ACTIVE_LOW = 1` in `alcohol_detector_i2c.ino` (matches a 3-pin active-LOW buzzer module: `VCC → 5V`, `GND → GND`, `I/O → D8`).
-6. **Upload `alcohol_detector_i2c.ino`** (you have a 4-pin I2C LCD, so you do **not** need `alcohol_detector_parallel.ino`).
+   - Configured for a **3-pin active-LOW buzzer module**: `BUZZER_IS_PASSIVE = 0` and `BUZZER_ACTIVE_LOW = 1` in `alcohol_detector_i2c.ino` (`VCC → 5V`, `GND → GND`, `I/O → D8`).
+6. **Upload `alcohol_detector_i2c.ino`** for a 4-pin I2C LCD (or `alcohol_detector_parallel.ino` for a 16-pin bare LCD).
 
 ## Arduino IDE Upload Settings (Nano)
 
 | Setting | Value |
 | :--- | :--- |
 | **Board** | `Arduino Nano` |
-| **Processor** | **`ATmega328P`** *(New Bootloader, 115200 baud — verified on your CH340 Nano at `COM11`! Try `Old Bootloader` only if using a different clone)* |
+| **Processor** | `ATmega328P` *(New Bootloader, 115200 baud; try `ATmega328P (Old Bootloader)` if a clone fails with `stk500_getsync()`)* |
 | **Port** | Select the COM port that appears when you plug in the Nano |
 | **Serial Monitor Baud** | `9600` |
 
